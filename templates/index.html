@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SentinelScan{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1 class="hero-title">
+            HexaShield Scanner
+        </h1>
+
+        <p class="hero-subtitle">
+            Scan web applications for security vulnerabilities.
+        </p>
+
+        {% if current_user.is_authenticated %}
+
+            <a href="{{ url_for('scan') }}" class="btn hero-btn">
+                Start New Scan
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}" class="btn hero-btn">
+                Get Started
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

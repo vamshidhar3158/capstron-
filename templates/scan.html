@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Website Scanner{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card bg-dark text-light shadow-lg border-info">
+
+                <div class="card-body p-5">
+
+                    <h2 class="text-center text-info mb-4">
+                        SentinelScan
+                    </h2>
+
+                    <p class="text-center text-secondary mb-4">
+                        Enter a website URL to perform a security scan.
+                    </p>
+
+                    <form method="POST" action="/scan">
+
+                        <div class="mb-4">
+
+                            <label class="form-label">
+                                Website URL
+                            </label>
+
+                            <input
+                                type="url"
+                                class="form-control"
+                                name="url"
+                                placeholder="https://example.com"
+                                required>
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button
+                                class="btn btn-info btn-lg"
+                                type="submit">
+
+                                🔍 Start Scan
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card bg-dark text-light border-info shadow">
+
+        <div class="card-body">
+
+            <h2 class="text-info">
+                My Profile
+            </h2>
+
+            <hr>
+
+            <table class="table table-dark table-bordered">
+
+                <tr>
+                    <th width="30%">Full Name</th>
+                    <td>{{ user.fullname }}</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>{{ user.email }}</td>
+                </tr>
+
+                <tr>
+                    <th>Total Scans</th>
+                    <td>{{ total_scans }}</td>
+                </tr>
+
+                <tr>
+                    <th>User ID</th>
+                    <td>{{ user.id }}</td>
+                </tr>
+
+            </table>
+
+            <div class="mt-4">
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="btn btn-info">
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

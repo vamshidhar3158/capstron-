@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Settings{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card bg-dark text-light border-info shadow">
+
+<div class="card-body">
+
+<h2 class="text-info">Settings</h2>
+
+<hr>
+
+<form method="POST">
+
+<h4 class="text-info">Appearance</h4>
+
+<div class="form-check form-switch mb-4">
+
+<input
+class="form-check-input"
+type="checkbox"
+name="dark_mode"
+{% if current_user.dark_mode %}checked{% endif %}
+>
+
+<label class="form-check-label">
+
+Dark Mode
+
+</label>
+
+</div>
+
+<hr>
+
+<h4 class="text-info">Scanner</h4>
+
+<label class="form-label">
+
+Scan Timeout
+
+</label>
+
+<select
+class="form-select mb-3"
+name="scan_timeout">
+
+<option value="5"
+{% if current_user.scan_timeout==5 %}selected{% endif %}>
+5 Seconds
+</option>
+
+<option value="10"
+{% if current_user.scan_timeout==10 %}selected{% endif %}>
+10 Seconds
+</option>
+
+<option value="20"
+{% if current_user.scan_timeout==20 %}selected{% endif %}>
+20 Seconds
+</option>
+
+<option value="30"
+{% if current_user.scan_timeout==30 %}selected{% endif %}>
+30 Seconds
+</option>
+
+</select>
+
+<label class="form-label">
+
+Default Scan
+
+</label>
+
+<select
+class="form-select mb-4"
+name="default_scan">
+
+<option
+{% if current_user.default_scan=="Quick" %}selected{% endif %}>
+Quick
+</option>
+
+<option
+{% if current_user.default_scan=="Standard" %}selected{% endif %}>
+Standard
+</option>
+
+<option
+{% if current_user.default_scan=="Deep" %}selected{% endif %}>
+Deep
+</option>
+
+</select>
+
+<hr>
+
+<h4 class="text-info">Reports</h4>
+
+<div class="form-check">
+
+<input
+class="form-check-input"
+type="checkbox"
+name="auto_save_reports"
+{% if current_user.auto_save_reports %}checked{% endif %}>
+
+<label class="form-check-label">
+
+Auto Save Reports
+
+</label>
+
+</div>
+
+<br>
+
+<label class="form-label">
+
+Report Format
+
+</label>
+
+<select
+class="form-select mb-4"
+name="report_format">
+
+<option
+{% if current_user.report_format=="PDF" %}selected{% endif %}>
+PDF
+</option>
+
+<option
+{% if current_user.report_format=="HTML" %}selected{% endif %}>
+HTML
+</option>
+
+<option
+{% if current_user.report_format=="Both" %}selected{% endif %}>
+Both
+</option>
+
+</select>
+
+<hr>
+
+<h4 class="text-info">
+
+Notifications
+
+</h4>
+
+<div class="form-check mb-4">
+
+<input
+class="form-check-input"
+type="checkbox"
+name="notifications"
+{% if current_user.notifications %}checked{% endif %}>
+
+<label class="form-check-label">
+
+Enable Notifications
+
+</label>
+
+</div>
+
+<button
+class="btn btn-info">
+
+Save Settings
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

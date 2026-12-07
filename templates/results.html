@@ -1,0 +1,1262 @@
+{% extends "base.html" %}
+
+{% block title %}Security Scan Report{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <!-- ================= REPORT HEADER ================= -->
+
+    <div class="card bg-dark text-light border-info shadow-lg">
+
+        <div class="card-body">
+
+            <div class="text-center">
+
+                <h1 class="text-info fw-bold">
+                    SentinelScan
+                </h1>
+
+                <h4 class="text-light">
+                    Web Security Assessment Report
+                </h4>
+
+                <hr>
+
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <h5 class="text-info">
+                        Target Website
+                    </h5>
+
+                    <p class="fs-5">
+                        {{ url }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6 text-end">
+
+                    <h5 class="text-info">
+                        Scan Status
+                    </h5>
+
+                    <span class="badge bg-success fs-6">
+                        Completed
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+
+    {% if result.status == "Reachable" %}
+
+ <!-- ================= DNS INFORMATION ================= -->
+
+<div class="card bg-dark text-light border-secondary mb-4">
+<!-- ================= DNS INFORMATION ================= -->
+
+<div class="card bg-dark text-light border-secondary mb-4">
+
+    <div class="card-header bg-info">
+
+        <h4 class="mb-0">
+            DNS Information
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if dns_result and dns_result.status == "Success" %}
+
+        <table class="table table-dark table-bordered">
+
+            <!-- HOSTNAME -->
+
+            <tr>
+
+                <th width="30%">Hostname</th>
+
+                <td>
+                    {{ dns_result.hostname }}
+                </td>
+
+            </tr>
+
+            <!-- A RECORD -->
+
+            <tr>
+
+                <th>A Records</th>
+
+                <td>
+
+                    {% if dns_result.A %}
+
+                        {% for record in dns_result.A %}
+
+                            <div>
+                                {{ record }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="text-secondary">
+                            No A records found
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <!-- AAAA RECORD -->
+
+            <tr>
+
+                <th>AAAA Records</th>
+
+                <td>
+
+                    {% if dns_result.AAAA %}
+
+                        {% for record in dns_result.AAAA %}
+
+                            <div>
+                                {{ record }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="text-secondary">
+                            No AAAA records found
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <!-- MX RECORD -->
+
+            <tr>
+
+                <th>MX Records</th>
+
+                <td>
+
+                    {% if dns_result.MX %}
+
+                        {% for record in dns_result.MX %}
+
+                            <div>
+                                {{ record }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="text-secondary">
+                            No MX records found
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <!-- NS RECORD -->
+
+            <tr>
+
+                <th>NS Records</th>
+
+                <td>
+
+                    {% if dns_result.NS %}
+
+                        {% for record in dns_result.NS %}
+
+                            <div>
+                                {{ record }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="text-secondary">
+                            No NS records found
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <!-- CNAME RECORD -->
+
+            <tr>
+
+                <th>CNAME Records</th>
+
+                <td>
+
+                    {% if dns_result.CNAME %}
+
+                        {% for record in dns_result.CNAME %}
+
+                            <div>
+                                {{ record }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="text-secondary">
+                            No CNAME records found
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            <!-- TXT RECORD -->
+
+            <tr>
+
+                <th>TXT Records</th>
+
+                <td>
+
+                    {% if dns_result.TXT %}
+
+                        {% for record in dns_result.TXT %}
+
+                            <div>
+                                {{ record }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <span class="text-secondary">
+                            No TXT records found
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+        </table>
+
+        {% else %}
+
+        <div class="alert alert-danger mb-0">
+
+            <strong>DNS Scan Failed</strong>
+
+            <br>
+
+            {% if dns_result %}
+
+                {{ dns_result.error }}
+
+            {% else %}
+
+                DNS information is unavailable.
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+    <!-- ================= SECURITY SCORE ================= -->
+
+    <div class="card bg-dark text-light border-info shadow-lg mb-4">
+
+        <div class="card-header bg-info text-dark">
+
+            <h4 class="mb-0">
+                Security Assessment
+            </h4>
+
+        </div>
+
+        <div class="card-body text-center">
+
+            <h5>
+                Security Score
+            </h5>
+
+            <h1 class="display-3 text-info fw-bold">
+                {{ score_result.score }}/100
+            </h1>
+
+            <h5 class="mt-3">
+                Risk Level
+            </h5>
+
+            {% if score_result.risk == "Low" %}
+
+                <span class="badge bg-success fs-5">
+                    Low
+                </span>
+
+            {% elif score_result.risk == "Medium" %}
+
+                <span class="badge bg-warning text-dark fs-5">
+                    Medium
+                </span>
+
+            {% elif score_result.risk == "High" %}
+
+                <span class="badge bg-orange fs-5">
+                    High
+                </span>
+
+            {% else %}
+
+                <span class="badge bg-danger fs-5">
+                    Critical
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SECURITY ISSUES ================= -->
+
+    {% if score_result.issues %}
+
+    <div class="card bg-dark text-light border-warning mb-4">
+
+        <div class="card-header bg-warning text-dark">
+
+            <h4 class="mb-0">
+                Security Issues Detected
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <ul class="list-group">
+
+                {% for issue in score_result.issues %}
+
+                <li class="list-group-item list-group-item-dark">
+                    ⚠ {{ issue }}
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-success mb-4">
+
+        <strong>✓ Excellent!</strong>
+
+        No major security issues were detected.
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- ================= BASIC INFORMATION ================= -->
+
+    <div class="card bg-dark text-light border-secondary mb-4">
+
+        <div class="card-header bg-primary">
+
+            <h4>
+                Basic Information
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-dark table-bordered">
+
+                <tr>
+
+                    <th width="40%">
+                        Website Status
+                    </th>
+
+                    <td>
+                        {{ result.status }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Status Code
+                    </th>
+
+                    <td>
+                        {{ result.status_code }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Server
+                    </th>
+
+                    <td>
+                        {{ result.server }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        HTTPS
+                    </th>
+
+                    <td>
+                        {{ result.https }}
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SSL ANALYSIS ================= -->
+
+    <div class="card bg-dark text-light border-secondary mb-4">
+
+        <div class="card-header bg-success">
+
+            <h4>
+                SSL Certificate Analysis
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-dark table-bordered">
+
+                <tr>
+
+                    <th width="40%">
+                        SSL Status
+                    </th>
+
+                    <td>
+                        {{ ssl_result.ssl }}
+                    </td>
+
+                </tr>
+
+                {% if ssl_result.ssl == "Valid" %}
+
+                <tr>
+
+                    <th>
+                        Certificate Owner
+                    </th>
+
+                    <td>
+                        {{ ssl_result.subject }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Certificate Issuer
+                    </th>
+
+                    <td>
+                        {{ ssl_result.issuer }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Expiry Date
+                    </th>
+
+                    <td>
+                        {{ ssl_result.expiry }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Days Remaining
+                    </th>
+
+                    <td>
+                        {{ ssl_result.days_left }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Security Grade
+                    </th>
+
+                    <td>
+                        {{ ssl_result.grade }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <th>
+                        Error
+                    </th>
+
+                    <td>
+                        {{ ssl_result.error }}
+                    </td>
+
+                </tr>
+
+                {% endif %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SECURITY HEADERS ================= -->
+
+    <div class="card bg-dark text-light border-secondary mb-4">
+
+        <div class="card-header bg-warning text-dark">
+
+            <h4>
+                HTTP Security Headers
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-dark table-bordered">
+
+                <tr>
+
+                    <th width="40%">
+                        Content Security Policy
+                    </th>
+
+                    <td>
+                        {{ result.csp }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        X-Frame-Options
+                    </th>
+
+                    <td>
+                        {{ result.xframe }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        HSTS
+                    </th>
+
+                    <td>
+                        {{ result.hsts }}
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= COOKIE ANALYSIS ================= -->
+
+    <div class="card bg-dark text-light border-secondary mb-4">
+
+        <div class="card-header bg-info">
+
+            <h4>
+                Cookie Security Analysis
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if cookie_result %}
+
+            <table class="table table-dark table-bordered">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Cookie Name
+                        </th>
+
+                        <th>
+                            Secure
+                        </th>
+
+                        <th>
+                            HttpOnly
+                        </th>
+
+                        <th>
+                            SameSite
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for cookie in cookie_result %}
+
+                    <tr>
+
+                        <td>
+                            {{ cookie.name }}
+                        </td>
+
+                        <td>
+                            {{ cookie.secure }}
+                        </td>
+
+                        <td>
+                            {{ cookie.httponly }}
+                        </td>
+
+                        <td>
+                            {{ cookie.samesite }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-info">
+                No cookies were detected.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ROBOTS.TXT ANALYSIS ================= -->
+
+    <div class="card bg-dark text-light border-secondary mb-4">
+
+        <div class="card-header bg-primary">
+
+            <h4>
+                robots.txt Analysis
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-dark table-bordered">
+
+                <tr>
+
+                    <th width="40%">
+                        robots.txt Status
+                    </th>
+
+                    <td>
+                        {{ robots_result.status }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <th>
+                        Total Rules Found
+                    </th>
+
+                    <td>
+                        {{ robots_result.count }}
+                    </td>
+
+                </tr>
+
+            </table>
+
+            {% if robots_result.status == "Found" %}
+
+            <h5 class="mt-4">
+                Allow / Disallow Rules
+            </h5>
+
+            <table class="table table-dark table-striped">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Rule
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for rule in robots_result.entries %}
+
+                    <tr>
+
+                        <td>
+                            {{ rule }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% elif robots_result.status == "Not Found" %}
+
+            <div class="alert alert-warning mt-3">
+
+                No <strong>robots.txt</strong> file was found.
+
+            </div>
+
+            {% else %}
+
+            <div class="alert alert-danger mt-3">
+
+                {{ robots_result.error }}
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= HTTP METHODS ANALYSIS ================= -->
+
+    <div class="card bg-dark text-light border-secondary mb-4">
+
+        <div class="card-header bg-danger">
+
+            <h4>
+                HTTP Methods Analysis
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if http_methods_result %}
+
+                {% if http_methods_result.allowed_methods %}
+
+                <h5>
+                    Allowed HTTP Methods
+                </h5>
+
+                <div class="mb-3">
+
+                    {% for method in http_methods_result.allowed_methods %}
+
+                    <span class="badge bg-secondary me-1">
+                        {{ method }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+                {% endif %}
+
+                {% if http_methods_result.dangerous_methods %}
+
+                <h5 class="text-warning">
+                    Potentially Dangerous Methods
+                </h5>
+
+                <ul>
+
+                    {% for method in http_methods_result.dangerous_methods %}
+
+                    <li>
+                        {{ method }}
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+                {% else %}
+
+                <div class="alert alert-success">
+                    No potentially dangerous HTTP methods detected.
+                </div>
+
+                {% endif %}
+
+            {% else %}
+
+            <div class="alert alert-info">
+                HTTP method information is unavailable.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- ================= SQL INJECTION ANALYSIS ================= -->
+
+<div class="card bg-dark text-light border-secondary mb-4">
+
+    <div class="card-header bg-danger">
+
+        <h4 class="mb-0">
+            SQL Injection Analysis
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if sql_result %}
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <h5>
+                        Scan Status
+                    </h5>
+
+                    <p>
+                        <strong>{{ sql_result.status }}</strong>
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <h5>
+                        Risk Level
+                    </h5>
+
+                    {% if sql_result.risk == "High" %}
+
+                        <span class="badge bg-danger fs-6">
+                            High
+                        </span>
+
+                    {% elif sql_result.risk == "Low" %}
+
+                        <span class="badge bg-success fs-6">
+                            Low
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-warning text-dark fs-6">
+                            {{ sql_result.risk }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <p>
+                {{ sql_result.message }}
+            </p>
+
+            {% if sql_result.tested_parameters %}
+
+                <h5 class="mt-3">
+                    Tested Parameters
+                </h5>
+
+                <ul>
+
+                    {% for parameter in sql_result.tested_parameters %}
+
+                        <li>
+                            {{ parameter }}
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% endif %}
+
+            {% if sql_result.findings %}
+
+                <h5 class="text-danger mt-4">
+                    Potential Findings
+                </h5>
+
+                {% for finding in sql_result.findings %}
+
+                    <div class="alert alert-danger">
+
+                        <strong>
+                            Parameter:
+                        </strong>
+
+                        {{ finding.parameter }}
+
+                        {% if finding.indicators %}
+
+                            <br>
+
+                            <strong>
+                                Indicators:
+                            </strong>
+
+                            {{ finding.indicators | join(", ") }}
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+            {% if sql_result.error %}
+
+                <div class="alert alert-warning">
+
+                    {{ sql_result.error }}
+
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="alert alert-warning">
+
+                SQL Injection scan result is unavailable.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+    <!-- ================= RECOMMENDATIONS ================= -->
+
+    <div class="card bg-dark text-light border-secondary mb-4">
+
+        <div class="card-header bg-info">
+
+            <h4>
+                Vulnerabilities & Recommendations
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            {% if score_result.issues %}
+
+            <h5 class="text-warning">
+                Recommended Actions
+            </h5>
+
+            <ul>
+
+                {% for issue in score_result.issues %}
+
+                <li class="mb-2">
+                    Review and address:
+                    <strong>{{ issue }}</strong>
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            {% else %}
+
+            <div class="alert alert-success">
+                No immediate security recommendations.
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    {% else %}
+    <!-- ================= SQL INJECTION ANALYSIS ================= -->
+
+<div class="card bg-dark text-light border-secondary mb-4">
+
+    <div class="card-header bg-danger">
+
+        <h4>
+            SQL Injection Analysis
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        {% if sql_result %}
+
+            {% if sql_result.status == "Potential SQL Injection" %}
+
+                <div class="alert alert-danger">
+
+                    <h5 class="fw-bold">
+                        Potential SQL Injection Detected
+                    </h5>
+
+                    <p>
+                        The scanner detected possible database error
+                        indicators during the security test.
+                    </p>
+
+                    {% if sql_result.findings %}
+
+                        <h6 class="mt-3">
+                            Affected Parameters
+                        </h6>
+
+                        <ul>
+
+                            {% for finding in sql_result.findings %}
+
+                            <li>
+
+                                <strong>
+                                    {{ finding.parameter }}
+                                </strong>
+
+                                {% if finding.indicators %}
+
+                                    <br>
+
+                                    Indicators:
+                                    {{ finding.indicators | join(", ") }}
+
+                                {% endif %}
+
+                            </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% endif %}
+
+                    <small>
+                        Manual verification is required before
+                        considering this a confirmed vulnerability.
+                    </small>
+
+                </div>
+
+            {% elif sql_result.status == "No Parameters" %}
+
+                <div class="alert alert-info">
+
+                    <strong>
+                        SQL Injection Scan Not Performed
+                    </strong>
+
+                    <br>
+
+                    {{ sql_result.message }}
+
+                </div>
+
+            {% elif sql_result.status == "No Obvious Indicators" %}
+
+                <div class="alert alert-success">
+
+                    <strong>
+                        No Obvious SQL Injection Indicators
+                    </strong>
+
+                    <br>
+
+                    {{ sql_result.message }}
+
+                    {% if sql_result.tested_parameters %}
+
+                        <br>
+
+                        Tested Parameters:
+                        {{ sql_result.tested_parameters | join(", ") }}
+
+                    {% endif %}
+
+                </div>
+
+            {% else %}
+
+                <div class="alert alert-warning">
+
+                    <strong>
+                        SQL Injection Scan Status:
+                    </strong>
+
+                    {{ sql_result.status }}
+
+                    {% if sql_result.error %}
+
+                        <br>
+                        {{ sql_result.error }}
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        {% else %}
+
+            <div class="alert alert-secondary">
+
+                SQL injection scan information is unavailable.
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+    <!-- ================= WEBSITE NOT REACHABLE ================= -->
+
+    <div class="alert alert-danger">
+
+        <h4>
+            Website Not Reachable
+        </h4>
+
+        <hr>
+
+        {{ result.error }}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

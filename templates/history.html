@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Scan History{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card bg-dark text-light border-info shadow">
+
+        <div class="card-body">
+
+            <h2 class="text-info">
+                Scan History
+            </h2>
+
+            <hr>
+
+            {% if scans %}
+
+            <table class="table table-dark table-hover table-bordered">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Website</th>
+
+                        <th>Status</th>
+
+                        <th>SSL</th>
+
+                        <th>Scan Date</th>
+
+                        <th>Security Score</th>
+
+                        <th>Risk Level</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for scan in scans %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>{{ scan.website }}</td>
+
+                        <td>{{ scan.status }}</td>
+
+                        <td>{{ scan.ssl_status }}</td>
+
+                        <td>{{ scan.scan_date.strftime('%d-%m-%Y %H:%M') }}</td>
+
+                        <td>{{ scan.security_score }}</td>
+
+                        <td>{{ scan.risk_level }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-warning">
+
+                No scans have been performed yet.
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

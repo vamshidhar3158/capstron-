@@ -1,0 +1,70 @@
+/* ===========================
+   Light Theme
+=========================== */
+
+body {
+    background: #f4f7fc;
+    color: #212529;
+}
+
+/* Navbar */
+
+.navbar {
+    background: #0d6efd !important;
+}
+
+.navbar-brand,
+.nav-link {
+    color: white !important;
+}
+
+/* Cards */
+
+.card {
+    background: white !important;
+    color: #212529 !important;
+    border: 1px solid #dee2e6;
+}
+
+/* Tables */
+
+.table {
+    color: #212529;
+}
+
+.table th {
+    background: #0d6efd;
+    color: white;
+}
+
+.table td {
+    background: white;
+    color: #212529;
+}
+
+/* Buttons */
+
+.btn-info {
+    background: #0d6efd;
+    border: none;
+}
+
+.btn-info:hover {
+    background: #0b5ed7;
+}
+
+/* Alerts */
+
+.alert {
+    border-radius: 8px;
+}
+
+/* Links */
+
+a {
+    color: #0d6efd;
+}
+
+.text-info {
+    color: #0d6efd !important;
+}

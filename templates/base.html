@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SentinelScan{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body class="{% if current_user.is_authenticated and not current_user.dark_mode %}light-theme{% endif %}">
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+
+    <div class="container">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold text-info" href="/">
+            SentinelScan
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- Navigation -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav ms-auto">
+
+                <!-- HOME -->
+                <li class="nav-item">
+                    <a class="nav-link" href="/">
+                        Home
+                    </a>
+                </li>
+
+
+                {% if current_user.is_authenticated %}
+
+                    <!-- DASHBOARD -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <!-- NEW SCAN -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/scan">
+                            New Scan
+                        </a>
+                    </li>
+
+                    <!-- HISTORY -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/history">
+                            History
+                        </a>
+                    </li>
+
+                    <!-- REPORTS -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports">
+                            Reports
+                        </a>
+                    </li>
+
+                    <!-- PROFILE -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/profile">
+                            Profile
+                        </a>
+                    </li>
+
+                    <!-- SETTINGS -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/settings">
+                            Settings
+                        </a>
+                    </li>
+
+                    <!-- THEME -->
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="{{ url_for('toggle_theme') }}"
+                        >
+
+                            {% if current_user.dark_mode %}
+                                ☀ Light Mode
+                            {% else %}
+                                🌙 Dark Mode
+                            {% endif %}
+
+                        </a>
+
+                    </li>
+
+                    <!-- LOGOUT -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">
+                            Logout
+                        </a>
+                    </li>
+
+
+                {% else %}
+
+                    <!-- LOGIN -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">
+                            Login
+                        </a>
+                    </li>
+
+                    <!-- REGISTER -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register">
+                            Register
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     FLASH MESSAGES
+========================= -->
+
+<div class="container mt-3">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div
+                    class="alert alert-{{ category }} alert-dismissible fade show"
+                    role="alert"
+                >
+
+                    {{ message }}
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                    >
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+</div>
+
+
+<!-- =========================
+     PAGE CONTENT
+========================= -->
+
+<main>
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<!-- Bootstrap JS -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+<!-- Custom JS -->
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

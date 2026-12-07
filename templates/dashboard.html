@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="logo">HexaShield Scanner</h2>
+
+        <ul>
+
+            <li><a href="/dashboard">🏠 Dashboard</a></li>
+
+            <li><a href="/scan">🔍 New Scan</a></li>
+
+            <li><a href="/history">📜 Scan History</a></li>
+
+            <li><a href="/reports">📄 Reports</a></li>
+
+            <li><a href="/profile">👤 Profile</a></li>
+
+            <li><a href="/settings">⚙ Settings</a></li>
+
+            <li><a href="/">🚪 Logout</a></li>
+
+        </ul>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h2>Dashboard</h2>
+
+            <span>Welcome, Admin</span>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Scans</h3>
+                <h1>120</h1>
+            </div>
+
+            <div class="card">
+                <h3>Critical Issues</h3>
+                <h1>18</h1>
+            </div>
+
+            <div class="card">
+                <h3>Reports</h3>
+                <h1>74</h1>
+            </div>
+
+            <div class="card">
+                <h3>Secure Sites</h3>
+                <h1>56</h1>
+            </div>
+
+        </div>
+
+        <!-- Recent Scans -->
+
+        <div class="table-section">
+
+            <h3>Recent Scans</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Website</th>
+
+                        <th>Status</th>
+
+                        <th>Risk</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>example.com</td>
+
+                        <td>Completed</td>
+
+                        <td>Medium</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>testphp.vulnweb.com</td>
+
+                        <td>Completed</td>
+
+                        <td>High</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>demo.testfire.net</td>
+
+                        <td>Scanning</td>
+
+                        <td>Low</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
